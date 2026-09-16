@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "version": "0.1.0",
+  "source_release": "v0.1.0",
+  "files": {
+    "Connector.Install.psm1": "f9ad100ab32a21a713963782ad37a59507ff30150dd104b851c20eec02db89de",
+    "Install-Connector.ps1": "4c959ec50c3fedd45d0885d37b627eb20d4a63abf4b1a0898baaba8d93012a50",
+    "Install.cmd": "5e190855c083a088672c253c06faa28c99a461b7bff7aaf9fd796df2c47ccc21",
+    "LICENSE.txt": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+    "Open-Nwab.ps1": "578b328372282bbaba0cc023185b42bf468d9d6fd1250d6e7737855737e88d53",
+    "README.md": "7b8db5991d18b3cd19105e596a843ee495143988bbd2d547bfaa076ed771c022",
+    "Run-Nwab.ps1": "d4a2c2dd13a925dbb9501028242f229fca95f39035e829a3cb0ee2c27a0711b4",
+    "Start-Nwab.cmd": "6a380c9c3e7b895561b588e4cbf6be0a9c7ca3ac62bb2f1c3616d36753c2b0eb",
+    "THIRD-PARTY.md": "e0975e3114ab3154a6bc0721f114508103d48e794c353f686ecdb7261b718150",
+    "payload/.connector-layout.json": "2f0fd78a91263ee7352df687964d366f9e7323d54cb0412cb1c1d73afeb5bcf1",
+    "payload/bridge.py": "0f5e4580041de727f2f9cdc0e4fd2c0c8f25d9dde2755d82837caa4fbb6accc1",
+    "payload/contracts.py": "88606a7b1a157740578d4531e44b6466d14eca31811bc0e4aff06026f5f89eb5",
+    "payload/diagnose.py": "61dc5704115308e820096bc80e031fc354a387f09842355b4d25a4e865996f52",
+    "payload/launch.py": "3fec9625d83226ca46d34a181df9384098988f2396c28378f56b2dbc99601965",
+    "payload/manage.py": "9daf779bfe656ce705a07945edb945f0048e1856aca9a87a575ef5c8fda14ab8",
+    "payload/requirements-windows.lock": "895a82314605ffcadfee490573dc5b0bec35279dee120dfd58f0d2e02e3b9cf6",
+    "payload/server.py": "347b72c5182377ae0a0c8e3a9d7f9abdc63779c3705d9164dea5a4e875c83fae",
+    "payload/setup_lock.py": "a00055720a439fad2e9daff3d7e8750b8df376f537d89fd966d50e821a86bdcb",
+    "payload/setup_ui.py": "ec70ea6b495042f6f68ff0180ca84bc033a3616af84f99bf946c7a0d1c41aec1",
+    "payload/vault.py": "30460e5fd136c20015cc633704b78cb1d508bb00563e2d7d2980736b19dd2d4e"
+  }
+}
