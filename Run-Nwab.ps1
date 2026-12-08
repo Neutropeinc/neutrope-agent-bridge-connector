@@ -1,5 +1,6 @@
 ﻿#Requires -Version 5.1
-param([Parameter(Mandatory=$true)][ValidatePattern('^[a-z][a-z0-9-]{0,47}$')][string]$Site)
+param([Parameter(Mandatory=$true)][ValidatePattern('^[a-z][a-z0-9-]{0,47}$')][string]$Site,
+      [switch]$EnablePageWrites, [switch]$BasicGateway)
 $ErrorActionPreference='Stop'
 Import-Module ($PSHOME + '/Modules/Microsoft.PowerShell.Utility')
 Import-Module ($PSHOME + '/Modules/Microsoft.PowerShell.Management')
@@ -10,6 +11,9 @@ try {
     $env:PYTHONUTF8='1'
     [Console]::InputEncoding = New-Object Text.UTF8Encoding($false)
     [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
-    & (Join-Path $release '.venv\Scripts\python.exe') -B (Join-Path $release 'server.py') --site $Site
+    $nwabExtraArgs = @()
+    if ($EnablePageWrites) { $nwabExtraArgs += '--enable-page-writes' }
+    if ($BasicGateway) { $nwabExtraArgs += '--basic-gateway' }
+    & (Join-Path $release '.venv\Scripts\python.exe') -B (Join-Path $release 'server.py') --site $Site @nwabExtraArgs
     exit $LASTEXITCODE
 } catch { exit 1 }

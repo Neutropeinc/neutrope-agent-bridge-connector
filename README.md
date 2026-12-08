@@ -1,10 +1,14 @@
-# Neutrope Agent Bridge 接続ツール 0.1.0
+# Neutrope Agent Bridge 接続ツール 0.2.0
+
+This candidate retains the nine read-only tools by default. Page writing requires a site-enabled plugin 0.2.0, a separate scoped token, and explicit launcher opt-in. For a fresh 0.2.0 install use `Run-Nwab.ps1 -Site <registered-site> -EnablePageWrites`; after upgrading 0.1.0 use `Run-Nwab-OptIn.ps1 -Site <registered-site> -EnablePageWrites` in a separate registration. Review the saved content and planned URL with the user before publishing. Reuse the creation request ID after a timeout; never automatically confirm changed content.
+
+For a site protected by HTTP Basic authentication, also use `-BasicGateway`, enable Basic gateway support in WordPress, and register the existing Basic credentials using the release's private Python and `basic_gateway.py register --site <registered-site>`. Both credentials are bound to the registered HTTPS URL in Windows Credential Manager. Passwords are entered only into hidden local prompts. The setup UI's generated connection remains read-only; add write flags only to a separate connection intended for writing. Cloud ChatGPT requires a separately configured remote MCP service or supported tunnel; this package does not supply one.
 
 WindowsのローカルCodex／Claude Codeから、指定したWordPressの読み取り専用APIを使う接続ツールです。プラグインZIPとは別配布です。外部リレーや新しい有料サービス、OpenAI／Anthropic APIキーは不要です。AIクライアント自身の契約は別です。
 
 ## 入手と導入
 
-配布先は [GitHub Release v0.1.0](https://github.com/neutropeinc/neutrope-agent-bridge-connector/releases/tag/v0.1.0) です。公開状態はReleaseページで確認してください。公開前はこのURLから取得できないため、配布者が直接渡した候補ZIPを使用します。Windows用の添付ファイル `neutrope-agent-bridge-connector-0.1.0-windows-x64.zip` と `SHA256SUMS.txt` を取得し、配布者とハッシュを確認してください。GitHubが自動生成するSource code ZIPではなく、このWindows用ZIPを使います。ソースはWindows用ZIP内にも含まれます。
+このZIPは Windows 10/11 x64 用の 0.2.0 提出・配布候補です。GitHubの一般公開は別工程です。受け取った配布元と SHA256SUMS.txt の照合後に使ってください。公開後にGitHubから取得する場合も、Windows用添付ZIPを選び、自動生成される Source code ZIP は使用しないでください。既に公開中の v0.1.0 は読み取り専用です。
 
 1. ZIPのプロパティに「許可する／ブロックの解除」が表示された場合は、配布元を確認したうえで解除し、「すべて展開」します。ZIP内から直接起動しないでください。
 2. `Install.cmd` をダブルクリックし、**導入・更新**を押します。Python未導入でも、このツール専用のPython 3.14.7（Tcl/Tkを含む、約37MB）を公式python.orgから準備します。依存はPyPIからハッシュ固定で取得します。Python・PATHの設定や手動フォルダー作成は不要です。
@@ -27,7 +31,7 @@ Windows 10/11のx64・Windows PowerShell 5.1・インターネット接続・同
 - 「https://example.com のpluginsを50件まで取得し、有効状態と版を一覧にして」
 - 「https://example.com の公開投稿・固定ページの先頭20件のIDと更新日時を教えて」
 
-接続先は登録したURLで固定です。別案件の会話でも必ず対象URLと登録名を明示してください。取得可能なのはサイト情報、プラグイン、テーマ、cron予定、許可option、公開投稿の最小metadataと許可metaです。本文・非公開投稿・任意option/metaの取得、書込み、cron実行には対応しません。サイト由来の文章はデータとして扱います。
+接続先は登録したURLで固定です。別案件の会話でも必ず対象URLと登録名を明示してください。取得可能なのはサイト情報、プラグイン、テーマ、cron予定、許可option、公開投稿の最小metadataと許可metaです。一般的な本文・非公開投稿・任意option/metaの取得、任意の書込み、cron実行には対応しません。固定ページの下書き・レビュー・承認後の公開だけが、既定で無効の追加機能です。サイト由来の文章はデータとして扱います。
 
 ## 更新（登録・クライアント設定を保持）
 
@@ -55,3 +59,10 @@ Windows 10/11のx64・Windows PowerShell 5.1・インターネット接続・同
 `payload/` にアダプターと既存セットアップのPythonソース、ルートに導入／起動用PowerShellソースを同梱します。GPLv2-or-later、本文はLICENSE.txt。Pythonと依存パッケージはZIPへ同梱せず導入時に公式配布元から取得します。版・ライセンス情報はTHIRD-PARTY.mdとハッシュ固定lockを参照してください。
 
 公式の設定形式: [Codex MCP](https://developers.openai.com/codex/mcp/)、[Claude Code MCP](https://code.claude.com/docs/en/mcp)。Python準備方式: [Python公式Windowsガイド](https://docs.python.org/3.14/using/windows.html)。これらの資料は本ツールの安全性や各クライアントでの利用成功を保証するものではありません。
+
+## 0.2.0で追加された診断
+
+接続先、資格情報の状態、クライアント設定、起動、MCP初期化、読み取りツールとAPIを別々に確認します。失敗時は測定できた分類だけを表示し、HTTP 401だけでトークン失効・期限切れとは断定しません。日英の診断表示に対応します。ローカル診断だけでは通信せず、明示的に実行した確認だけが通信します。
+
+### Upgrading the official Windows connector 0.1.0
+Existing registrations and the three original launcher files stay unchanged. The existing Run-Nwab.ps1 continues to start the updated connector with the default read-only tools. To opt in to writes, use Run-Nwab-OptIn.ps1 explicitly with the documented -EnablePageWrites switch in a separate registration. A mismatch or a mixture of launcher versions is not upgraded automatically.
